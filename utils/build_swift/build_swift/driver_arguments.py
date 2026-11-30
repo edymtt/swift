@@ -801,6 +801,9 @@ def create_argument_parser():
     option('--install-llvm', toggle_true,
            help='install llvm')
 
+    option('--install-lldb', toggle_true,
+           help='install lldb')
+
     option('--install-swift', toggle_true,
            help='install swift')
 

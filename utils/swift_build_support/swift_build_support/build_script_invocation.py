@@ -512,6 +512,8 @@ class BuildScriptInvocation(object):
 
         if args.install_swift:
             impl_args += ["--install-swift"]
+        if args.install_lldb:
+            impl_args += ["--install-lldb"]
 
         # '--install-swiftsyntax' is a legacy form of 'swift-syntax-lib'
         # install component.

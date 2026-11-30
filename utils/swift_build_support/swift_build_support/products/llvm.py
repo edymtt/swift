@@ -996,6 +996,12 @@ class LLVM(cmake_product.CMakeProduct):
                         continue
                 install_targets.append('install-{}'.format(component))
 
+        if self.args.unified_llvm_build:
+            if self.args.build_swift and self.args.install_swift:
+                install_targets.append("install-swift-components")
+            if self.args.build_lldb and self.args.install_lldb:
+                install_targets.append("install-distribution")
+
         self.install_with_cmake(install_targets, host_install_destdir)
 
         clang_dest_dir = '{}{}'.format(host_install_destdir,
